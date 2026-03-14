@@ -1,18 +1,33 @@
 import {test, expect} from "@playwright/test";
-import { SignUp } from "../pages/SignUp";
-
+import {SignUpPage} from "../pages/SignUpPage";
+import {DashBoardPage} from "../pages/DashBoardPage";
+import {EvaluationPage} from "../pages/EvaluationPage";
+import {da, faker} from "@faker-js/faker";
 
 
 test.describe("Suite prueba técnica sección registro de usuario", () =>{
-    let signup: SignUp;
+    let signup: SignUpPage;
+    let dashboard: DashBoardPage;
+    let evaluationPage: EvaluationPage;
 
     test.beforeEach(async ({ page }) =>{
-        signup = new SignUp(page);
+        signup = new SignUpPage(page);
+        dashboard = new DashBoardPage(page);
+        evaluationPage = new EvaluationPage(page);
         signup.open();
     });
 
     test("TC001 Registro de usuario nuevo", async()=>{
-        await signup.fillCompleteForm("Ivan", "Prueba", "ivan.prueba@prueba.com", "1234567890", "Ivan0123", "Prueba.01*");
-        await expect(signup.messageSuccess).toBeVisible();
+        const email = faker.internet.email().toLowerCase();
+        await signup.SignUpUser(faker.person.firstName(), faker.person.lastName(), email);
+        await dashboard.CheckDashboard(email);
+    });
+
+    test("TC002 Registro de usuario y respuesta de prueba teletrabajo", async()=>{
+        test.setTimeout(80000);
+        const email = faker.internet.email().toLowerCase();
+        await signup.SignUpUser(faker.person.firstName(), faker.person.lastName(), email);
+        await dashboard.GoToEvaluacion();
+        await evaluationPage.CompleteTest();
     });
 });

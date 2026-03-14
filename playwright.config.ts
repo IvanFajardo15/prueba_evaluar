@@ -26,7 +26,7 @@ export default defineConfig({
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
   use: {
     /* Base URL to use in actions like `await page.goto('')`. */
-     baseURL: 'https://bancocs.com/',
+     baseURL: 'https://candidato.evaluar.com',
      screenshot: 'only-on-failure',
      video: 'on-first-retry',
 
